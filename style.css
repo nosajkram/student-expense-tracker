@@ -1,0 +1,575 @@
+/* ============================================================
+   Student Expense Tracker — EduWallet
+   File: css/style.css
+   ============================================================ */
+
+/* ── CSS Variables ─────────────────────────────────────────── */
+:root {
+  --primary:        #4361ee;
+  --primary-dark:   #3a0ca3;
+  --secondary:      #7209b7;
+  --success:        #2dc653;
+  --danger:         #e63946;
+  --warning:        #f4a261;
+  --info:           #4cc9f0;
+  --income-color:   #2dc653;
+  --expense-color:  #e63946;
+  --bg-light:       #f8f9ff;
+  --sidebar-width:  260px;
+  --card-radius:    16px;
+  --transition:     0.25s ease;
+}
+
+/* ── Reset & Base ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: var(--bg-light);
+  color: #2b2d42;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: var(--sidebar-width);
+  background: linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  padding: 0;
+  z-index: 1000;
+  transition: transform var(--transition);
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.brand-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ── Navigation ────────────────────────────────────────────── */
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  padding: 20px 20px 8px;
+}
+
+.nav-link-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 20px;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 0;
+  transition: all var(--transition);
+  position: relative;
+}
+
+.nav-link-item:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+}
+
+.nav-link-item.active {
+  color: #fff;
+  background: rgba(67, 97, 238, 0.25);
+}
+
+.nav-link-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 10%; bottom: 10%;
+  width: 3px;
+  background: var(--primary);
+  border-radius: 0 3px 3px 0;
+}
+
+.nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* ── Main Content ──────────────────────────────────────────── */
+.main-content {
+  margin-left: var(--sidebar-width);
+  padding: 0;
+  min-height: 100vh;
+}
+
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid #e8ecf0;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar-title {
+  font-weight: 700;
+  font-size: 20px;
+  color: #1a1a2e;
+}
+
+.content-area {
+  padding: 28px;
+}
+
+/* ── Cards ─────────────────────────────────────────────────── */
+.stat-card {
+  background: #fff;
+  border-radius: var(--card-radius);
+  padding: 24px;
+  border: none;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.stat-card-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.stat-card-value {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+}
+
+.stat-card-label {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* Stat card color themes */
+.stat-income  .stat-card-icon { background: rgba(45,198,83,0.12);  color: var(--income-color); }
+.stat-expense .stat-card-icon { background: rgba(230,57,70,0.12);  color: var(--expense-color); }
+.stat-balance .stat-card-icon { background: rgba(67,97,238,0.12);  color: var(--primary); }
+.stat-budget  .stat-card-icon { background: rgba(244,162,97,0.12); color: var(--warning); }
+
+.stat-income  .stat-card-value { color: var(--income-color); }
+.stat-expense .stat-card-value { color: var(--expense-color); }
+.stat-balance .stat-card-value { color: var(--primary); }
+.stat-budget  .stat-card-value { color: var(--warning); }
+
+/* ── Data Cards ────────────────────────────────────────────── */
+.data-card {
+  background: #fff;
+  border-radius: var(--card-radius);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  border: none;
+  overflow: hidden;
+}
+
+.data-card-header {
+  padding: 18px 24px;
+  border-bottom: 1px solid #f0f2f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.data-card-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.data-card-body { padding: 24px; }
+
+/* ── Tables ─────────────────────────────────────────────────── */
+.table-custom {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-custom thead th {
+  background: #f8f9ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #6b7280;
+  padding: 12px 16px;
+  border-bottom: 2px solid #e8ecf0;
+  white-space: nowrap;
+}
+
+.table-custom tbody tr {
+  border-bottom: 1px solid #f0f2f5;
+  transition: background var(--transition);
+}
+
+.table-custom tbody tr:hover {
+  background: #f8f9ff;
+}
+
+.table-custom tbody td {
+  padding: 12px 16px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.table-custom tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* ── Badges ─────────────────────────────────────────────────── */
+.badge-income {
+  background: rgba(45,198,83,0.12);
+  color: #1a9e3f;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+}
+
+.badge-expense {
+  background: rgba(230,57,70,0.12);
+  color: #c1121f;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+}
+
+.badge-category {
+  background: rgba(67,97,238,0.1);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* ── Forms ───────────────────────────────────────────────────── */
+.form-card {
+  background: #fff;
+  border-radius: var(--card-radius);
+  padding: 32px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.form-label-custom {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.form-control-custom {
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  background: #fff;
+}
+
+.form-control-custom:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(67,97,238,0.12);
+  outline: none;
+}
+
+.form-control-custom.is-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(230,57,70,0.12);
+}
+
+/* Type selector */
+.type-toggle {
+  display: flex;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.type-toggle input[type="radio"] { display: none; }
+
+.type-toggle label {
+  flex: 1;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  color: #6b7280;
+  background: #fff;
+  margin: 0;
+}
+
+.type-toggle input[value="income"]:checked + label {
+  background: var(--income-color);
+  color: #fff;
+}
+
+.type-toggle input[value="expense"]:checked + label {
+  background: var(--expense-color);
+  color: #fff;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.btn-primary-custom {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--transition);
+  letter-spacing: 0.2px;
+}
+
+.btn-primary-custom:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(67,97,238,0.35);
+}
+
+.btn-danger-custom {
+  background: rgba(230,57,70,0.1);
+  color: var(--danger);
+  border: 1.5px solid rgba(230,57,70,0.2);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-danger-custom:hover {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+}
+
+.btn-edit-custom {
+  background: rgba(67,97,238,0.1);
+  color: var(--primary);
+  border: 1.5px solid rgba(67,97,238,0.2);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-edit-custom:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ── Progress Bars ───────────────────────────────────────────── */
+.progress-custom {
+  background: #f0f2f5;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.progress-bar-custom {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+/* ── Alert Banners ───────────────────────────────────────────── */
+.alert-custom {
+  border-radius: 12px;
+  border: none;
+  padding: 14px 18px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alert-success-custom { background: rgba(45,198,83,0.12); color: #1a7a35; }
+.alert-danger-custom  { background: rgba(230,57,70,0.12);  color: #9b1c27; }
+.alert-warning-custom { background: rgba(244,162,97,0.12); color: #8a4a0f; }
+
+/* ── Budget Alert ────────────────────────────────────────────── */
+.budget-alert {
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  color: #fff;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 4px 16px rgba(201,24,74,0.3);
+}
+
+/* ── Savings Goal Card ───────────────────────────────────────── */
+.goal-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  transition: transform var(--transition);
+}
+
+.goal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.goal-status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-active    { background: rgba(76,201,240,0.15); color: #0077b6; }
+.status-completed { background: rgba(45,198,83,0.15);  color: #1a7a35; }
+.status-paused    { background: rgba(244,162,97,0.15); color: #8a4a0f; }
+
+/* ── Charts ──────────────────────────────────────────────────── */
+.chart-container {
+  position: relative;
+  padding: 8px;
+}
+
+/* ── Filter Bar ──────────────────────────────────────────────── */
+.filter-bar {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+/* ── Amount Display ──────────────────────────────────────────── */
+.amount-income  { color: var(--income-color);  font-weight: 700; }
+.amount-expense { color: var(--expense-color); font-weight: 700; }
+
+/* ── Mobile Toggle ───────────────────────────────────────────── */
+.sidebar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #374151;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.show {
+    transform: translateX(0);
+  }
+  .main-content {
+    margin-left: 0;
+  }
+  .sidebar-toggle {
+    display: block;
+  }
+  .content-area {
+    padding: 16px;
+  }
+  .stat-card-value {
+    font-size: 22px;
+  }
+  .filter-bar {
+    flex-direction: column;
+  }
+}
+
+/* ── Overlay for mobile sidebar ──────────────────────────────── */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+}
+.sidebar-overlay.show { display: block; }
+
+/* ── Empty State ─────────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: #9ca3af;
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 99px; }
